@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigación Cualitativa: Enfoque de Ingeniería</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-active {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        .flow-line {
+            height: 2px;
+            background: #e2e8f0;
+            flex-grow: 1;
+            margin-top: 1rem;
+        }
+
+        /* Aumento de fuente para contenido (+2pt aprox de sm/base a base/lg) */
+        .content-text {
+            font-size: 1.125rem; /* 18px */
+            line-height: 1.75rem;
+        }
+        .content-small {
+            font-size: 1rem; /* 16px */
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Portada Académica / Header -->
+    <header class="gradient-bg text-white py-12 px-6 shadow-2xl relative overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-8">
+                <div class="space-y-2">
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-semibold tracking-wider uppercase border border-blue-500/30">
+                            Universidad de América
+                        </span>
+                        <span class="inline-block px-3 py-1 bg-slate-500/20 text-slate-300 rounded-full text-xs font-semibold tracking-wider uppercase border border-slate-500/30">
+                            Curso: Metodología de la Investigación
+                        </span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-2">Investigación Cualitativa</h1>
+                    <p class="text-slate-400 text-lg max-w-2xl">Modelado y comprensión de la realidad humana a través de sistemas de análisis sistémico e interpretativo.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10 w-full md:w-auto">
+                    <p class="text-xs font-semibold text-blue-400 uppercase tracking-widest mb-2">Docente</p>
+                    <p class="text-xl font-bold">Ph.D. Juan Sandoval Herrera</p>
+                    <div class="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
+                        <span class="text-sm text-slate-400">Año Académico</span>
+                        <span class="text-sm font-bold">2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Decoración de fondo -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 opacity-10">
+            <i data-lucide="microscope" size="300" class="text-blue-500"></i>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        
+        <!-- Navegación de Nódulos -->
+        <nav class="flex flex-wrap justify-center gap-4 mb-12">
+            <button onclick="switchTab('episteme')" class="nav-btn step-active px-6 py-4 rounded-xl border-2 shadow-sm font-semibold flex items-center gap-3 transition-all">
+                <i data-lucide="book-open"></i> Epistemología
+            </button>
+            <button onclick="switchTab('designs')" class="nav-btn bg-white px-6 py-4 rounded-xl border-2 border-slate-200 shadow-sm font-semibold flex items-center gap-3 transition-all hover:border-blue-400">
+                <i data-lucide="network"></i> Diseños
+            </button>
+            <button onclick="switchTab('process')" class="nav-btn bg-white px-6 py-4 rounded-xl border-2 border-slate-200 shadow-sm font-semibold flex items-center gap-3 transition-all hover:border-blue-400">
+                <i data-lucide="component"></i> Proceso
+            </button>
+            <button onclick="switchTab('crai')" class="nav-btn bg-white px-6 py-4 rounded-xl border-2 border-slate-200 shadow-sm font-semibold flex items-center gap-3 transition-all hover:border-orange-400 text-orange-600">
+                <i data-lucide="search"></i> Consulta CRAI
+            </button>
+        </nav>
+
+        <!-- CONTENIDO: Epistemología -->
+        <section id="episteme" class="tab-content active space-y-8 animate-in fade-in duration-500">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                        <i data-lucide="info" class="text-blue-600"></i> 
+                        Ontología Constructivista
+                    </h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed content-text">
+                        En ingeniería, trabajamos con frecuencia bajo realidades objetivas. La investigación cualitativa nos permite integrar la **perspectiva del usuario**: cómo los sujetos interpretan y otorgan significado a las soluciones tecnológicas.
+                    </p>
+                    <ul class="space-y-4 content-small">
+                        <li class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <i data-lucide="check-circle-2" class="text-green-500 shrink-0 mt-1"></i>
+                            <span><strong>Realidad Múltiple:</strong> No existe una única verdad del usuario, sino percepciones concurrentes que deben ser modeladas.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <i data-lucide="check-circle-2" class="text-green-500 shrink-0 mt-1"></i>
+                            <span><strong>Perspectiva Interna:</strong> El objetivo es comprender el fenómeno desde el interior de la comunidad o grupo de estudio.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-blue-700 p-8 rounded-2xl shadow-lg text-white flex flex-col justify-center">
+                    <h4 class="text-xl font-bold mb-4">El Investigador como Instrumento</h4>
+                    <p class="italic text-blue-100 mb-6 content-text">
+                        "En este paradigma, quien investiga no es un observador externo aséptico, sino el principal medio de captura de datos, capaz de calibrar su interpretación según el contexto social."
+                    </p>
+                    <div class="p-4 bg-white/10 rounded-xl border border-white/20">
+                        <p class="text-xs font-mono uppercase tracking-widest opacity-70 mb-2">Axiología aplicada</p>
+                        <p class="text-sm">Todo desarrollo de ingeniería está influenciado por los valores del equipo. La investigación cualitativa permite hacer explícitos estos sesgos para mitigarlos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTENIDO: Diseños -->
+        <section id="designs" class="tab-content space-y-8">
+            <h3 class="text-2xl font-bold text-center mb-8">Modelos de Abordaje (Tradiciones)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Etnografía -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-hover transition-all">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Etnografía</h4>
+                    <p class="text-slate-600 mb-4 content-small">Estudio de patrones culturales y sociales. **Ejemplo:** Analizar cómo la cultura de seguridad de una planta industrial afecta el uso de equipo de protección.</p>
+                    <span class="text-xs font-mono bg-slate-100 px-2 py-1 rounded">Inmersión en Campo</span>
+                </div>
+                <!-- Teoría Fundamentada -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-hover transition-all">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="database"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Teoría Fundamentada</h4>
+                    <p class="text-slate-600 mb-4 content-small">Generación de leyes desde los datos. **Ejemplo:** Crear un modelo de adopción tecnológica basado en entrevistas con agricultores rurales.</p>
+                    <span class="text-xs font-mono bg-slate-100 px-2 py-1 rounded">Inducción Analítica</span>
+                </div>
+                <!-- Fenomenología -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-hover transition-all">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="eye"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Fenomenología</h4>
+                    <p class="text-slate-600 mb-4 content-small">Esencia de la experiencia. **Ejemplo:** Comprender qué significa "confianza" para un usuario al utilizar un sistema de banca digital por primera vez.</p>
+                    <span class="text-xs font-mono bg-slate-100 px-2 py-1 rounded">Significado Subjetivo</span>
+                </div>
+                <!-- Investigación Acción -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-hover transition-all">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="refresh-cw"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Investigación-Acción</h4>
+                    <p class="text-slate-600 mb-4 content-small">Ciclos de mejora. **Ejemplo:** Implementar un nuevo flujo de trabajo en una empresa de software y evaluar sus efectos de forma iterativa.</p>
+                    <span class="text-xs font-mono bg-slate-100 px-2 py-1 rounded">Transformación Social</span>
+                </div>
+                <!-- Estudio de Caso -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-hover transition-all">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="box"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Estudio de Caso</h4>
+                    <p class="text-slate-600 mb-4 content-small">Análisis forense de una unidad específica. **Ejemplo:** Investigar las causas sociales y técnicas detrás del fallo de un puente específico.</p>
+                    <span class="text-xs font-mono bg-slate-100 px-2 py-1 rounded">Unidad de Análisis</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTENIDO: Proceso -->
+        <section id="process" class="tab-content space-y-8">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                <h3 class="text-2xl font-bold mb-8">Flujo de Procesamiento de Información</h3>
+                
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-4">
+                    <div class="flex-1 text-center p-4 bg-slate-50 rounded-xl border border-dashed border-slate-300 w-full">
+                        <div class="w-10 h-10 bg-slate-800 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">1</div>
+                        <h5 class="font-bold text-sm uppercase">Clasificación</h5>
+                        <p class="text-sm text-slate-500 mt-2">Etiquetado de datos en bruto (transcripciones o notas de campo).</p>
+                    </div>
+                    <div class="flow-line hidden md:block"></div>
+                    <div class="flex-1 text-center p-4 bg-blue-50 rounded-xl border border-blue-200 w-full">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">2</div>
+                        <h5 class="font-bold text-sm uppercase">Categorización</h5>
+                        <p class="text-sm text-slate-500 mt-2">Agrupación lógica de etiquetas según patrones recurrentes.</p>
+                    </div>
+                    <div class="flow-line hidden md:block"></div>
+                    <div class="flex-1 text-center p-4 bg-green-50 rounded-xl border border-green-200 w-full">
+                        <div class="w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">3</div>
+                        <h5 class="font-bold text-sm uppercase">Teorización</h5>
+                        <p class="text-sm text-slate-500 mt-2">Generación de un modelo explicativo o sistema conceptual final.</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-700 text-xl">Protocolo de Validación Sistemática</h4>
+                        <p class="text-slate-600 content-small">Para garantizar el rigor científico en ingeniería cualitativa, aplicamos dos criterios fundamentales de control de calidad:</p>
+                        <div class="p-4 border-l-4 border-blue-500 bg-slate-50">
+                            <p class="font-bold text-md text-blue-800">Triangulación</p>
+                            <p class="text-sm text-slate-600">Uso de múltiples fuentes (entrevistas, documentos, observación) para contrastar resultados y reducir el sesgo del observador.</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-green-500 bg-slate-50">
+                            <p class="font-bold text-md text-green-800">Saturación de Información</p>
+                            <p class="text-sm text-slate-600">Punto de cierre donde nuevos datos ya no aportan categorías novedosas al sistema analítico.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 rounded-xl p-6 text-slate-300 font-mono text-sm overflow-x-auto">
+                        <p class="text-blue-400 mb-2">// Verificación de Calidad Metodológica</p>
+                        <p>function validarInvestigacion(estudio) {</p>
+                        <p class="pl-4">const rigor = estudio.metodos.triangulacion;</p>
+                        <p class="pl-4">const completitud = estudio.datos.saturacion;</p>
+                        <br>
+                        <p class="pl-4">if (rigor && completitud) {</p>
+                        <p class="pl-8 text-green-400">return "Resultado: Rigor Científico Aprobado";</p>
+                        <p class="pl-4">} else {</p>
+                        <p class="pl-8 text-red-400">return "Error: Sesgo o Datos Insuficientes";</p>
+                        <p class="pl-4">}</p>
+                        <p>}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTENIDO: RETO CRAI -->
+        <section id="crai" class="tab-content space-y-8">
+            <div class="bg-orange-50 border-2 border-orange-200 p-8 rounded-2xl">
+                <div class="flex flex-col lg:flex-row gap-8 items-center">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold text-orange-800 mb-4">Actividad: Exploración en el CRAI</h3>
+                        <p class="text-orange-900 mb-6 content-text">
+                            Como investigadores, el primer paso es el estado del arte. Acceda al portal del CRAI de la Universidad de América y localice una tesis o artículo científico que aplique métodos cualitativos en su área de interés.
+                        </p>
+                        <a href="https://www.uamerica.edu.co/crai/" target="_blank" class="inline-flex items-center gap-2 bg-orange-600 text-white px-6 py-4 rounded-lg font-bold hover:bg-orange-700 transition-colors shadow-lg">
+                            Acceder al CRAI U. América <i data-lucide="external-link"></i>
+                        </a>
+                    </div>
+                    <div class="w-full lg:w-96 bg-white p-6 rounded-xl shadow-md border border-orange-100">
+                        <h4 class="font-bold mb-4 text-slate-700">Formulario de Registro</h4>
+                        <form id="craiForm" class="space-y-4">
+                            <div>
+                                <label class="text-xs font-bold uppercase text-slate-400">Título de la Investigación</label>
+                                <input type="text" id="docTitle" placeholder="Ej: Análisis del impacto social..." class="w-full p-2 border rounded-md text-sm focus:ring-2 focus:ring-orange-500 outline-none" required>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold uppercase text-slate-400">Diseño Utilizado</label>
+                                <select id="docDesign" class="w-full p-2 border rounded-md text-sm outline-none">
+                                    <option>Etnografía</option>
+                                    <option>Fenomenología</option>
+                                    <option>Estudio de Caso</option>
+                                    <option>Investigación-Acción</option>
+                                    <option>Teoría Fundamentada</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold uppercase text-slate-400">Técnica de Recolección</label>
+                                <input type="text" id="docTech" placeholder="Ej: Entrevista semiestructurada..." class="w-full p-2 border rounded-md text-sm outline-none">
+                            </div>
+                            <button type="submit" class="w-full bg-slate-800 text-white py-3 rounded-md font-bold hover:bg-slate-700 transition-all">Enviar a Revisión</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="successLog" class="hidden animate-in slide-in-from-bottom-5 duration-300">
+                <div class="bg-green-600 text-white p-4 rounded-xl flex items-center justify-between shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check-circle"></i>
+                        <span class="font-semibold">Registro completado. El docente revisará el hallazgo.</span>
+                    </div>
+                    <button onclick="document.getElementById('successLog').classList.add('hidden')" class="text-white/70 hover:text-white"><i data-lucide="x"></i></button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-6 py-12 mt-12 border-t border-slate-200">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            <div class="space-y-4">
+                <h5 class="font-bold text-slate-800">Referencias Bibliográficas (Norma APA 7)</h5>
+                <ul class="text-sm text-slate-500 space-y-3">
+                    <li>Hernández-Sampieri, R., & Mendoza, C. P. (2018). *Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta*. McGraw-Hill.</li>
+                    <li>Creswell, J. W., & Poth, C. N. (2018). *Qualitative Inquiry and Research Design: Choosing Among Five Approaches*. SAGE Publications.</li>
+                    <li>Saldaña, J. (2015). *The Coding Manual for Qualitative Researchers*. SAGE Publications.</li>
+                    <li>Flick, U. (2018). *An Introduction to Qualitative Research*. SAGE Publications.</li>
+                </ul>
+            </div>
+            <div class="md:text-right space-y-2">
+                <p class="text-sm font-bold text-slate-400">© 2026 Material de Apoyo Académico</p>
+                <p class="text-sm text-slate-400">Universidad de América - Facultad de Ingenierías</p>
+                <div class="flex justify-start md:justify-end gap-4 mt-4 text-slate-300">
+                    <i data-lucide="graduation-cap"></i>
+                    <i data-lucide="book"></i>
+                    <i data-lucide="shield-check"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+
+        // Lógica de cambio de pestañas
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('step-active');
+                btn.classList.add('bg-white', 'border-slate-200');
+            });
+
+            const activeTab = document.getElementById(tabId);
+            activeTab.classList.add('active');
+
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.add('step-active');
+            activeBtn.classList.remove('bg-white', 'border-slate-200');
+            
+            // Hacer scroll suave hacia el inicio del contenido si es móvil
+            if(window.innerWidth < 768) {
+                window.scrollTo({ top: activeTab.offsetTop - 100, behavior: 'smooth' });
+            }
+        }
+
+        // Manejo del Formulario
+        document.getElementById('craiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const log = document.getElementById('successLog');
+            log.classList.remove('hidden');
+            
+            this.reset();
+            
+            setTimeout(() => {
+                log.classList.add('hidden');
+            }, 6000);
+        });
+    </script>
+</body>
+</html>
